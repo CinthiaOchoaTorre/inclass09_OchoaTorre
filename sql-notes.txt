@@ -1,0 +1,58 @@
+-- sql-notes.txt
+-- Inclass-09 MySQL + PHP — SQL command history
+-- Prof. Henry Louis, GSU, Web Programming
+
+-- ============================================
+-- Step 2: Table creation
+-- ============================================
+
+CREATE TABLE employees (
+    id INT(6) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    job VARCHAR(50) NOT NULL,
+    salary DECIMAL(10,2) NOT NULL,
+    hire_date DATE NOT NULL,
+    department_id INT NOT NULL,
+    department_name VARCHAR(50) NOT NULL
+);
+
+-- ============================================
+-- Step 2: Sample INSERT statements
+-- ============================================
+
+INSERT INTO employees (name, job, salary, hire_date, department_id, department_name)
+VALUES ('Alice Johnson', 'Developer', 68000.00, '2023-04-15', 10, 'Engineering');
+
+INSERT INTO employees (name, job, salary, hire_date, department_id, department_name)
+VALUES ('Marcus Lee', 'Analyst', 55000.00, '2022-09-01', 20, 'Finance');
+
+INSERT INTO employees (name, job, salary, hire_date, department_id, department_name)
+VALUES ('Priya Patel', 'HR Specialist', 60000.00, '2021-11-20', 30, 'Human Resources');
+
+-- ============================================
+-- Step 2: Verification / SELECT queries
+-- ============================================
+
+SELECT * FROM employees;
+
+SELECT * FROM employees ORDER BY salary DESC;
+
+SELECT department_name, COUNT(*) AS num_employees
+FROM employees
+GROUP BY department_name;
+
+-- ============================================
+-- Step 3: CRUD flow (executed through PHP, not manually)
+-- ============================================
+-- INSERT via create_employee.php / employee_demo.php  (prepared statement)
+-- SELECT via read_employees.php                        (prepared statement / query)
+-- UPDATE via update_employee.php                        (prepared statement)
+-- DELETE via delete_employee.php                        (prepared statement)
+
+-- ============================================
+-- NOTE: fill in below with YOUR actual SQL history
+-- (the exact CREATE/INSERT statements you ran in your
+-- own terminal session, including any that errored and
+-- how you fixed them). This file should reflect what
+-- YOU actually typed, not just this template.
+-- ============================================
